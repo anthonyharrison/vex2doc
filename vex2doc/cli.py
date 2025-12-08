@@ -81,13 +81,10 @@ def main(argv=None):
         print("[ERROR] VEX name must be specified.")
         return -1
 
-    if args["format"] != "console" and args["output_file"] == "":
-        print("[ERROR] Output filename must be specified.")
-        return -1
-
     if args["debug"]:
         print("Input file", args["input_file"])
-        print("Output file", args["output_file"])
+        out = args["output_file"] if args["output_file"] == "" else "<STDOUT>"
+        print("Output file", out)
 
     vex_parser = VEXParser()
     # Load SBOM - will autodetect SBOM type
