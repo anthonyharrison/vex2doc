@@ -58,7 +58,7 @@ def generate_document(format, vex_parser, filename, outfile):
             for key, value in vulnerability.items():
                 if not heading or key not in vuln_heading:
                     vuln_heading.append(key)
-                vuln_dict[key] = value
+                vuln_dict[key] = str(value)
             if not heading:
                 heading = True
             rows.append(list(vuln_dict.values()))
