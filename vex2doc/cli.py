@@ -57,7 +57,7 @@ def main(argv=None):
         "--output-file",
         action="store",
         default="",
-        help="output filename (default: output to stdout)",
+        help="output filename (default: output to stdout for text formats)",
     )
 
     parser.add_argument("-V", "--version", action="version", version=VERSION)
@@ -81,8 +81,8 @@ def main(argv=None):
         print("[ERROR] VEX name must be specified.")
         return -1
 
-    if args["format"] != "console" and args["output_file"] == "":
-        print("[ERROR] Output filename must be specified.")
+    if args["format"] in ["excel", "pdf"] and args["output_file"] == "":
+        print("[ERROR] Output filename must be specified for Excel and PDF output.")
         return -1
 
     if args["debug"]:
