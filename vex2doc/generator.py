@@ -49,19 +49,15 @@ def generate_document(format, vex_parser, filename, outfile):
 
     if len(vulnerabilities) > 0:
         vex_document.heading(1, "Vulnerabilities Summary")
-        heading = False
         vuln_heading = []
         rows = []
         # Build up headings from all entries. Can't assume the first entry contains all of the attributes
         for vulnerability in vulnerabilities:
-            vuln_dict = {} if not heading else {key: "" for key in vuln_heading}
-            for key, value in vulnerability.items():
-                if not heading or key not in vuln_heading:
+            for key in vulnerability:
+                if key not in vuln_heading:
                     vuln_heading.append(key)
-                vuln_dict[key] = value
-            if not heading:
-                heading = True
-            rows.append(list(vuln_dict.values()))
+        for vulnerability in vulnerabilities:
+            rows.append([str(vulnerability.get(key, "")) for key in vuln_heading])
 
         vex_document.createtable([item.capitalize() for item in vuln_heading])
         for row in rows:
